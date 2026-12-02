@@ -1529,8 +1529,7 @@ function finish(){
   if(online){syncLine(c);seq++}
   c.pts.push({x:dest.x,y:dest.y});
   strokes.push({pts:c.pts,player:turn});if(c.hits.length)LHIT=c.hits[c.hits.length-1];
-  target++;sfx("ok");if(INF&&nums.length<=target)addNumber();
-  var who=turn,n=c.hits.length,cm="";
+target++;sfx("ok");if(INF&&nums.length<=target)addNumber();else if(!INF&&nums.length<=target){endGame("Ganaste","Completaste todos los números de la hoja.",300);return;}  var who=turn,n=c.hits.length,cm="";
   if(replay&&ch&&ch.who===who&&ch.num+1===target)ch=null;
   if(ch&&ch.who===who&&ch.num+1===target){
     var ok=ch.type==="rel"?(ch.started&&(performance.now()-ch.started)/1000<=ch.secs):!ch.hitObs;

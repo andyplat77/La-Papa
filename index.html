@@ -369,7 +369,7 @@ var shop={own:["def"],eq:"def",auto:0};
 try{var ss=JSON.parse(localStorage.getItem("papa-shop"));if(ss&&ss.own)shop=ss}catch(e){}
 shop.sk=shop.sk||"def";shop.wp=shop.wp||"def";shop.cn=shop.cn||"def";
 function saveShop(){try{localStorage.setItem("papa-shop",JSON.stringify(shop))}catch(e){}}
-function spend(n){coins-=n;try{localStorage.setItem("papa-coins",String(coins))}catch(e){}paintCoins()}
+function spend(n){coins-=n;try{localStorage.setItem("papa-coins",String(coins))}catch(e){}paintCoins();if(window.papaBackend&&typeof window.papaBackend.sumarMonedas==="function"&&n>0){window.papaBackend.sumarMonedas(-n,"shop_purchase")}}
 function applyTheme(){
   var st=document.documentElement.style,nm=["--bg","--paper","--grid","--ink","--soft","--p1","--p2","--p3","--p4","--bad"];
   var t=TH2.filter(function(x){return x[0]===shop.eq})[0];

@@ -209,7 +209,7 @@ function place(){
 var coins=0;
 try{coins=parseInt(localStorage.getItem("papa-coins"),10)||0}catch(e){}
 function paintCoins(){$("#coins").textContent="🪙 "+coins}
-function award(n){sfx("coin");gain+=n;coins+=n;try{localStorage.setItem("papa-coins",String(coins))}catch(e){}paintCoins()}
+function award(n,sfx){sfx("coin");gain+=n;coins+=n;try{localStorage.setItem("papa-coins",String(coins))}catch(e){}paintCoins();if(window.papaBackend&&typeof window.papaBackend.sumarMonedas==="function"&&n>0){window.papaBackend.sumarMonedas(n,"game_reward")}}
 function maybeChallenge(){
   if(over||isCpu(turn)||ch||chLeft<=0||target<3||target>=NN-1||Math.random()>0.3)return;
   chLeft--;

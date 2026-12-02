@@ -1418,8 +1418,7 @@ function draw(){
     hs.forEach(function(h){g.moveTo(h.x+BR,h.y);g.arc(h.x,h.y,BR,0,6.2832)});
     g.stroke();g.setLineDash([]);
   }
-  var sk=skinGlyph();
-  if(sk&&cur&&cur.down){var tp=cur.pts[cur.pts.length-1];g.font="32px sans-serif";g.textAlign="center";g.textBaseline="middle";var ty=tp.y-48;if(ty<20)ty=tp.y+48;g.fillText(sk,Math.max(18,Math.min(LW-18,tp.x)),ty)}
+  
   if(bomb)drawBomb();
   if(laser)drawLaser();
   if(tor)drawTor();

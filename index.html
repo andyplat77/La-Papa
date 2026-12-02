@@ -491,7 +491,7 @@ var WP=[
 ["zigzag","Zigzag",70,"linear-gradient(135deg,rgba(255,170,0,.35) 25%,transparent 25%) -20px 0/40px 40px,linear-gradient(225deg,rgba(255,170,0,.35) 25%,transparent 25%) -20px 0/40px 40px,linear-gradient(315deg,rgba(255,170,0,.35) 25%,transparent 25%) 0 0/40px 40px,linear-gradient(45deg,rgba(255,170,0,.35) 25%,transparent 25%) 0 0/40px 40px"],
 ["confetti","Confeti",100,"radial-gradient(circle,rgba(255,80,120,.55) 4px,transparent 5px) 0 0/60px 60px,radial-gradient(circle,rgba(60,170,255,.55) 4px,transparent 5px) 20px 30px/60px 60px,radial-gradient(circle,rgba(255,200,40,.6) 3px,transparent 4px) 40px 10px/60px 60px,radial-gradient(circle,rgba(90,210,120,.55) 3px,transparent 4px) 10px 45px/60px 60px"]
 ];
-function skinGlyph(){var t=SK.filter(function(x){return x[0]===shop.sk})[0];return t?t[3]:""}
+function skinGlyph(){if(typeof turn!=="undefined"&&turn!==(typeof myIdx!=="undefined"?myIdx:0))return "";var t=SK.filter(function(x){return x[0]===shop.sk})[0];return t?t[3]:""}
 function applyWp(){var t=WP.filter(function(x){return x[0]===shop.wp})[0];document.body.style.background=t&&t[3]!=="none"?t[3]+",var(--bg)":""}
 function applyCursor(){cv.style.cursor="crosshair"}
 function shopRows(title,list,k,curv){

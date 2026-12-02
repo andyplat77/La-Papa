@@ -1848,5 +1848,57 @@ if(document.fonts&&document.fonts.load){document.fonts.load("20px 'Patrick Hand'
 paintCoins();paintSnd();applyTheme();applyCoin();applyWp();applyCursor();newGame();fit();openSetup();onbInit();
 })();
 </script>
+<script>
+(function () {
+  const API_URL = "https://juego-la-papa.up.railway.app";
+  const STORAGE_KEY = "papa_railway_user_id";
+
+  window.papaBackend = {
+    userId: Number(localStorage.getItem(STORAGE_KEY)) || null,
+    balance: 0,
+    inventory: [],
+
+    async iniciarSesion() {
+      try {
+        const res = await fetch(`${API_URL}/player/session`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: this.userId,
+            displayName: "Andy",
+            country: "AR"
+          })
+        });
+        const data = await res.json();
+        if (data && data.user && data.user.id) {
+          this.userId = data.user.id;
+          this.balance = data.balance || 0;
+          this.inventory = data.inventory || [];
+          localStorage.setItem(STORAGE_KEY, String(this.userId));
+          console.log("✅ Sesión Railway conectada:", data);
+        }
+        return data;
+      } catch (err) {
+        console.error("❌ Error conectando sesión Railway:", err);
+      }
+    },
+
+    async sumarMonedas(coins, type = "game_reward") {
+      if (!this.userId) await this.iniciarSesion();
+      const res = await fetch(`${API_URL}/wallet/adjust`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: this.userId, coins, type })
+      });
+      const data = await res.json();
+      if (typeof data.balance === "number") this.balance = data.balance;
+      console.log("🪙 Nuevo saldo Railway:", this.balance);
+      return data;
+    }
+  };
+
+  window.papaBackend.iniciarSesion();
+})();
+</script>
 </body>
 </html>

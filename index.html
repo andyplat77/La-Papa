@@ -1314,7 +1314,7 @@ function renderScore(){
   NAMES.forEach(function(nm,i){
     var pp="",bn=(sh[i]?"🛡️"+(sh[i]>1?"×"+sh[i]:""):"")+(power[i]?"⚡":"");
     for(var k=0;k<3;k++)pp+='<span class="pp'+(k<papas[i]?" on":"")+'">🥔</span>';
-    h+='<div class="chip'+(!over&&turn===i?" act":"")+(out[i]?" out":"")+'" style="--c:var(--p'+(i+1)+')"><span class="dot"></span><b>'+(skinOf(i)?skinOf(i)+" ":"")+esc(nm)+'</b>'+bn+pp+'</div>';
+    h+='<div class="chip'+(!over&&turn===i?" act":"")+(out[i]?" out":"")+'" style="--c:var(--p'+(i+1)+')"><span class="dot"></span><b>'+(((!online&&i===0)||(online&&i===myIdx))&&skinOf(i)?" "+skinOf(i)+" ":"")+esc(nm)+'</b>'+bn+pp+'</div>';
   });
   if(cfg.n===1)h+='<div class="chip clock" id="clk"></div>';
   $("#score").innerHTML=h;

@@ -391,7 +391,7 @@ function renderShop(){
   h+='<div class="srow"><b>✨ Conectar solo <small>(tenés '+shop.auto+')</small></b><button data-a="1">🪙 60</button></div>';
   $("#shopList").innerHTML=h;
 }
-function openShop(){if(nums&&!over){say("Solo podés usar o comprar en la tienda cuando no hay una partida en curso.",2500,1);return}$("#shopMsg").textContent="";renderShop();$("#shop").hidden=false}
+function openShop(){if(nums&&nums.length>0&&!over&&!$("#setup").hidden===false){say("Solo podés usar o comprar en la tienda cuando no hay una partida en curso.",2500,1);return}$("#shopMsg").textContent="";renderShop();$("#shop").hidden=false}
 $("#shopList").onclick=function(e){
   var b=e.target.closest("button");
   if(!b||b.disabled)return;
